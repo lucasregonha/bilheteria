@@ -1,0 +1,791 @@
+.wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    padding: 1rem;
+}
+
+.stage {
+    background: #e2e8f0;
+    padding: 0.75rem 2rem;
+    text-align: center;
+    border-radius: 0.5rem;
+    font-weight: 700;
+    color: #64748b;
+    margin-bottom: 3rem;
+    width: 100%;
+    max-width: 400px;
+    margin-left: auto;
+    margin-right: auto;
+    border: 2px dashed #cbd5e1;
+}
+
+.map {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    padding: 1.5rem;
+    width: fit-content;
+    margin: 0 auto;
+    transition: transform 0.2s ease-out;
+}
+
+.mapViewport {
+    width: 2000px;
+    /* Reduced from 4000px to minimize excessive white/dark space */
+    height: 2000px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+.mapContainer {
+    width: 100%;
+    margin: 0 auto;
+    overflow: auto;
+    background: #0f172a;
+    /* Slate 900 - Premium dark background */
+    border-radius: 1rem;
+    border: 1px solid #1e293b;
+    height: 500px;
+    /* Increased to 500px as requested */
+    padding: 0;
+    display: block;
+    position: relative;
+    cursor: grab;
+    user-select: none;
+    /* Hide scrollbars */
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+
+.mapContainer::-webkit-scrollbar {
+    display: none;
+}
+
+.mapContainer::-webkit-scrollbar {
+    display: none;
+}
+
+.grabbing {
+    cursor: grabbing !important;
+}
+
+.mapSection {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1.5rem;
+    width: 100%;
+}
+
+.zoomControls {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    background: white;
+    padding: 1.25rem 0.75rem;
+    border-radius: 2rem;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    width: 75px;
+    height: fit-content;
+    flex-shrink: 0;
+}
+
+.zoomSpacer {
+    width: 75px;
+    flex-shrink: 0;
+}
+
+@media (max-width: 768px) {
+    .zoomSpacer {
+        display: none;
+    }
+}
+
+.zoomLabel {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    font-size: 0.7rem;
+    color: #64748b;
+    gap: 0.2rem;
+}
+
+.zoomLabel strong {
+    color: #1e293b;
+    font-size: 0.8rem;
+}
+
+/* Base style for the slider to ensure it works across browsers */
+.zoomSlider {
+    -webkit-appearance: slider-vertical;
+    appearance: slider-vertical;
+    width: 12px;
+    height: 160px;
+    cursor: pointer;
+}
+
+.resetButton {
+    background: transparent;
+    border: none;
+    color: #6366f1;
+    font-size: 0.7rem;
+    font-weight: 600;
+    cursor: pointer;
+    padding: 0.2rem 0.5rem;
+    border-radius: 0.3rem;
+}
+
+.resetButton:hover {
+    background: #f5f3ff;
+}
+
+.row {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+}
+
+.rowLabel {
+    width: 1.5rem;
+    font-weight: 800;
+    color: white;
+    text-align: center;
+    font-size: 0.9rem;
+    opacity: 0.8;
+}
+
+.seats {
+    display: flex;
+    gap: 0.6rem;
+}
+
+.seat {
+    width: 2.2rem;
+    height: 2.2rem;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: rgba(255, 255, 255, 0.05);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.7rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s;
+    color: white;
+}
+
+.seatAvailable {
+    background: #3b82f6 !important;
+    /* Vibrant Indigo/Blue */
+    color: white !important;
+    border-color: #6366f1 !important;
+    box-shadow: 0 0 15px rgba(59, 130, 246, 0.2);
+}
+
+.seatAvailable:hover {
+    background: #4f46e5 !important;
+    transform: scale(1.1);
+    z-index: 10;
+}
+
+.seatSelected {
+    background: #10b981 !important;
+    /* Emerald 500 */
+    color: white !important;
+    border-color: #34d399 !important;
+    box-shadow: 0 0 20px rgba(16, 185, 129, 0.4);
+}
+
+.seatSold {
+    background: #334155 !important;
+    /* Slate 700 */
+    color: #94a3b8 !important;
+    border-color: #475569 !important;
+    cursor: not-allowed !important;
+    opacity: 0.5;
+}
+
+.seatReserved {
+    background: #fef9c3 !important;
+    color: #854d0e !important;
+    border-color: #fde047 !important;
+}
+
+.seatUsed {
+    background: #dcfce7 !important;
+    color: #166534 !important;
+    border-color: #86efac !important;
+}
+
+.legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    padding: 1rem;
+    background: white;
+    border-radius: 0.5rem;
+    border: 1px solid #e2e8f0;
+}
+
+.legendItem {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.875rem;
+    color: #64748b;
+}
+
+.adminActions {
+    display: flex;
+    gap: 1rem;
+}
+
+.modalHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #e2e8f0;
+    padding-bottom: 1rem;
+    margin-bottom: 1rem;
+}
+
+.closeX {
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+    color: #64748b;
+}
+
+.ticketSummary {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    background: #f8fafc;
+    padding: 1rem;
+    border-radius: 0.5rem;
+    margin-bottom: 1rem;
+}
+
+.qrLabel {
+    font-weight: 600;
+    color: #475569;
+    margin-bottom: 0.5rem;
+    font-size: 0.875rem;
+}
+
+.seatLegend {
+    width: 1rem;
+    height: 1rem;
+    border-radius: 50%;
+    border: 1px solid #e2e8f0;
+}
+
+.summaryBar {
+    position: sticky;
+    bottom: 0;
+    background: white;
+    padding: 1.5rem;
+    border-top: 1px solid #e2e8f0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 -4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+.summaryInfo {
+    display: flex;
+    flex-direction: column;
+}
+
+.quantity {
+    font-size: 0.875rem;
+    color: #64748b;
+}
+
+.totalValue {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: #1e293b;
+}
+
+.continueButton {
+    background: #2563eb;
+    color: white;
+    padding: 0.75rem 2rem;
+    border-radius: 0.5rem;
+    font-weight: 600;
+    border: none;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.continueButton:hover {
+    background: #1d4ed8;
+}
+
+.adminReserveButton {
+    background: #fde047;
+    color: #854d0e;
+    padding: 0.75rem 2rem;
+    border-radius: 0.5rem;
+    font-weight: 600;
+    border: none;
+    cursor: pointer;
+}
+
+/* Multi-step Checkout Styles */
+.stepMenu {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 0.5rem;
+    width: 100%;
+}
+
+.stepItem {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    position: relative;
+    z-index: 2;
+}
+
+.stepCircle {
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 50%;
+    background: #f1f5f9;
+    color: #64748b;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    border: 2px solid #e2e8f0;
+    transition: all 0.3s;
+}
+
+.stepItem span {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: #94a3b8;
+}
+
+.stepItem.active .stepCircle {
+    background: #6366f1;
+    color: white;
+    border-color: #6366f1;
+    box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.2);
+}
+
+.stepItem.active span {
+    color: #6366f1;
+}
+
+.stepItem.completed .stepCircle {
+    background: #10b981;
+    color: white;
+    border-color: #10b981;
+}
+
+.stepItem.completed span {
+    color: #10b981;
+}
+
+.stepConnector {
+    flex: 0 0 60px;
+    height: 2px;
+    background: #e2e8f0;
+    margin-top: -1.25rem;
+}
+
+.containerWithMenu {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 2rem;
+    min-height: 600px;
+}
+
+.summaryContainer,
+.paymentContainer {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+}
+
+.stepCard {
+    background: white;
+    padding: 2.5rem;
+    border-radius: 1.5rem;
+    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+    max-width: 500px;
+    width: 100%;
+    text-align: center;
+}
+
+.stepCard h2 {
+    font-size: 1.75rem;
+    color: #1e293b;
+    margin-bottom: 0.5rem;
+}
+
+.stepSubtitle {
+    color: #64748b;
+    margin-bottom: 1.5rem;
+}
+
+.summaryDetails {
+    background: #f8fafc;
+    padding: 1.5rem;
+    border-radius: 1rem;
+    margin-bottom: 2rem;
+    text-align: left;
+}
+
+.summaryRow {
+    display: flex;
+    justify-content: space-between;
+    padding: 0.75rem 0;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.summaryRow:last-child {
+    border-bottom: none;
+}
+
+.summaryRow span {
+    color: #64748b;
+}
+
+.summaryRow strong {
+    color: #1e293b;
+}
+
+.summaryTotal {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 1rem;
+    padding-top: 1rem;
+    border-top: 2px solid #e2e8f0;
+}
+
+.summaryTotal span {
+    font-weight: 600;
+    color: #475569;
+}
+
+.summaryTotal strong {
+    font-size: 1.5rem;
+    color: #6366f1;
+}
+
+.stepActions {
+    display: flex;
+    gap: 1rem;
+    margin-top: 1rem;
+}
+
+.primaryButton,
+.backButton {
+    flex: 1;
+    padding: 0.875rem;
+    border-radius: 0.75rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.primaryButton {
+    background: #6366f1;
+    color: white;
+    border: none;
+}
+
+.primaryButton:hover:not(:disabled) {
+    background: #4f46e5;
+    transform: translateY(-1px);
+}
+
+.primaryButton:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+}
+
+.backButton {
+    background: #f1f5f9;
+    color: #475569;
+    border: 1px solid #e2e8f0;
+}
+
+.backButton:hover {
+    background: #e2e8f0;
+}
+
+.pixSection {
+    margin-bottom: 1.5rem;
+}
+
+.pixQrContainer {
+    background: white;
+    padding: 1rem;
+    border: 2px dashed #e2e8f0;
+    border-radius: 1.25rem;
+    display: inline-block;
+    margin-bottom: 1rem;
+}
+
+.pixInfo {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.5rem;
+}
+
+.timerContainer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.25rem;
+}
+
+.pixExpiry {
+    color: #64748b;
+    font-size: 0.875rem;
+}
+
+.countdown {
+    color: #ef4444;
+    font-size: 1.5rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+
+.copyButton {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: #f8fafc;
+    color: #6366f1;
+    border: 1px solid #e2e8f0;
+    padding: 0.6rem 1rem;
+    border-radius: 0.5rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.copyButton:hover {
+    background: #eff6ff;
+    border-color: #6366f1;
+}
+
+.paymentInstruction {
+    background: #fffbeb;
+    color: #92400e;
+    padding: 1rem;
+    border-radius: 0.75rem;
+    font-size: 0.875rem;
+    margin-bottom: 1.5rem;
+    line-height: 1.5;
+}
+
+.summaryBarFixed {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: white;
+    padding: 1.5rem 0;
+    box-shadow: 0 -10px 20px -5px rgba(0, 0, 0, 0.1);
+    z-index: 100;
+    display: flex;
+    justify-content: center;
+}
+
+.summaryBarContent {
+    max-width: 1200px;
+    width: 90%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.summaryBarInfo {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+.quantity {
+    font-size: 0.875rem;
+    color: #64748b;
+}
+
+.totalValue {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: #1e293b;
+}
+
+.modalOverlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 200;
+}
+
+.modalContent {
+    background: white;
+    padding: 2rem;
+    border-radius: 1rem;
+    max-width: 400px;
+    width: 90%;
+    color: #1e293b;
+}
+
+.modalContent h3 {
+    color: #1e293b;
+}
+
+.modalBody {
+    margin: 1.5rem 0;
+    color: #1e293b;
+}
+
+.modalBody p {
+    color: #1e293b;
+}
+
+.qrContainer {
+    margin-top: 1rem;
+    text-align: center;
+}
+
+.ticketSummary p {
+    margin: 0;
+    color: #334155;
+    font-size: 0.9375rem;
+}
+
+.ticketSummary strong {
+    color: #0f172a;
+}
+
+.qrLabel {
+    color: #475569;
+}
+
+.modalActions {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.closeButton {
+    padding: 0.5rem;
+    background: #f1f5f9;
+    border: none;
+    border-radius: 0.5rem;
+    cursor: pointer;
+    color: #475569;
+}
+
+/* NEW SWITCH & TOP ACTIONS */
+.topActions {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 0.75rem;
+    padding-right: 99px;
+    /* Centering balance: align with map edge (75px zoom + 24px gap) */
+}
+
+.toggleContainer {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #64748b;
+    /* Muted color */
+}
+
+.switch {
+    position: relative;
+    display: inline-block;
+    width: 48px;
+    height: 24px;
+}
+
+.switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: #94a3b8;
+    transition: .3s;
+    border-radius: 32px;
+}
+
+.slider:before {
+    position: absolute;
+    content: "";
+    height: 18px;
+    width: 18px;
+    left: 3px;
+    bottom: 3px;
+    background-color: white;
+    transition: .3s;
+    border-radius: 50%;
+    z-index: 2;
+}
+
+/* Text labels for ON/OFF */
+.slider:after {
+    content: "OFF";
+    position: absolute;
+    right: 6px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 0.55rem;
+    font-weight: 900;
+    color: white;
+    transition: .3s;
+}
+
+input:checked+.slider {
+    background-color: #10b981;
+    /* Emerald Green */
+}
+
+input:checked+.slider:before {
+    transform: translateX(24px);
+}
+
+input:checked+.slider:after {
+    content: "ON";
+    right: auto;
+    left: 8px;
+}

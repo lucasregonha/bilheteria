@@ -1,0 +1,177 @@
+.section {
+    padding: 1rem 0;
+}
+
+.sectionHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+}
+
+.sectionTitle {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #1e293b;
+}
+
+.sectionSubtitle {
+    font-size: 0.875rem;
+    color: #64748b;
+}
+
+.createButton {
+    background: #2563eb;
+    color: white;
+    border: none;
+    padding: 0.625rem 1.25rem;
+    border-radius: 0.5rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.form {
+    background: #f8fafc;
+    padding: 1.5rem;
+    border-radius: 1rem;
+    margin-bottom: 2rem;
+    border: 1px solid #e2e8f0;
+}
+
+.formGrid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.field span {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: #475569;
+}
+
+.field input,
+.field textarea {
+    padding: 0.625rem;
+    border: 1px solid #cbd5e1;
+    border-radius: 0.375rem;
+}
+
+.seatsConfig {
+    margin-top: 1.5rem;
+    padding: 1rem;
+    background: white;
+    border-radius: 0.5rem;
+    border: 1px solid #e2e8f0;
+}
+
+.seatsConfigLabel {
+    font-weight: 700;
+    margin-bottom: 1rem;
+    font-size: 0.875rem;
+}
+
+.seatsRow {
+    display: flex;
+    gap: 1.5rem;
+    align-items: flex-end;
+}
+
+.seatPreview {
+    display: flex;
+    flex-direction: column;
+    background: #f1f5f9;
+    padding: 0.5rem 1rem;
+    border-radius: 0.375rem;
+}
+
+.formActions {
+    margin-top: 1.5rem;
+    display: flex;
+    justify-content: flex-end;
+}
+
+.submitButton {
+    background: #10b981;
+    color: white;
+    border: none;
+    padding: 0.75rem 1.5rem;
+    border-radius: 0.5rem;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.eventCard {
+    background: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 0.75rem;
+    padding: 1.25rem;
+    margin-bottom: 1rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.eventName {
+    font-size: 1.125rem;
+    font-weight: 700;
+    color: #1e293b;
+    margin-bottom: 0.25rem;
+}
+
+.eventMeta {
+    display: flex;
+    gap: 1rem;
+    font-size: 0.75rem;
+    color: #64748b;
+}
+
+.eventActions {
+    display: flex;
+    gap: 0.75rem;
+    align-items: center;
+}
+
+.dashboardLinkButton {
+    background: #f1f5f9;
+    color: #1e293b;
+    padding: 0.5rem 1rem;
+    border-radius: 0.375rem;
+    font-weight: 600;
+    text-decoration: none;
+    font-size: 0.875rem;
+}
+
+.deleteButton {
+    background: #fee2e2;
+    color: #b91c1c;
+    border: none;
+    padding: 0.5rem 1rem;
+    border-radius: 0.375rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.alertSuccess {
+    background: #dcfce7;
+    color: #166534;
+    padding: 1rem;
+    border-radius: 0.5rem;
+    margin-bottom: 1rem;
+}
+
+.alertError {
+    background: #fee2e2;
+    color: #b91c1c;
+    padding: 1rem;
+    border-radius: 0.5rem;
+    margin-bottom: 1rem;
+}

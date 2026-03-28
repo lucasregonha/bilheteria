@@ -1,0 +1,71 @@
+.container {
+    min-height: 100vh;
+    background-color: #f8fafc;
+}
+
+.header {
+    padding: 3rem 2rem;
+    background: white;
+    border-bottom: 1px solid #e2e8f0;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.headerTop {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.5rem;
+}
+
+.headerTop h1 {
+    font-size: 2rem;
+    font-weight: 800;
+    color: #1e293b;
+}
+
+.backLink {
+    color: #2563eb;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.header p {
+    color: #64748b;
+}
+
+.main {
+    padding: 3rem 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.ticketsGrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 2rem;
+}
+
+.emptyState {
+    text-align: center;
+    padding: 5rem 2rem;
+    background: white;
+    border-radius: 1rem;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.emptyState p {
+    font-size: 1.25rem;
+    color: #64748b;
+    margin-bottom: 2rem;
+}
+
+.primaryButton {
+    display: inline-block;
+    background: #2563eb;
+    color: white;
+    padding: 0.75rem 2.5rem;
+    border-radius: 0.5rem;
+    font-weight: 600;
+    text-decoration: none;
+}

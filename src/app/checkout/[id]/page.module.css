@@ -1,0 +1,147 @@
+.container {
+    min-height: 100vh;
+    background-color: #f8fafc;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+}
+
+.successCard {
+    background: white;
+    padding: 3rem;
+    border-radius: 1.5rem;
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+    max-width: 600px;
+    width: 100%;
+    text-align: center;
+}
+
+.iconContainer {
+    width: 4rem;
+    height: 4rem;
+    background: #dcfce7;
+    color: #166534;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1.5rem;
+}
+
+.checkIcon {
+    width: 2.5rem;
+    height: 2.5rem;
+}
+
+.successCard h1 {
+    font-size: 2rem;
+    font-weight: 800;
+    color: #1e293b;
+    margin-bottom: 1rem;
+}
+
+.subtitle {
+    color: #64748b;
+    margin-bottom: 2rem;
+}
+
+.orderDetails {
+    background: #f8fafc;
+    padding: 1.5rem;
+    border-radius: 1rem;
+    margin-bottom: 2rem;
+}
+
+.orderRow span {
+    color: #475569;
+}
+
+.orderRow strong {
+    color: #0f172a;
+    font-size: 1.1rem;
+}
+
+.ticketSharingList {
+    text-align: left;
+    margin-bottom: 2rem;
+}
+
+.ticketSharingList h3 {
+    font-size: 1.125rem;
+    margin-bottom: 1rem;
+    color: #1e293b;
+}
+
+.ticketShareItem {
+    display: grid;
+    grid-template-columns: 100px 1fr auto;
+    gap: 1.5rem;
+    align-items: center;
+    padding: 1.5rem;
+    background: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 1rem;
+    margin-bottom: 1rem;
+}
+
+.qrContainer {
+    background: #f8fafc;
+    padding: 0.5rem;
+    border-radius: 0.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.ticketInfo {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+.ticketInfo strong {
+    color: #1e293b;
+    font-size: 1.1rem;
+}
+
+.ticketInfo span {
+    font-size: 0.9rem;
+    color: #64748b;
+}
+
+@media (max-width: 640px) {
+    .ticketShareItem {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+
+    .qrContainer {
+        margin: 0 auto;
+    }
+}
+
+.actions {
+    display: flex;
+    gap: 1rem;
+}
+
+.primaryButton,
+.secondaryButton {
+    flex: 1;
+    padding: 0.75rem;
+    border-radius: 0.5rem;
+    font-weight: 600;
+    text-decoration: none;
+    text-align: center;
+}
+
+.primaryButton {
+    background: #2563eb;
+    color: white;
+}
+
+.secondaryButton {
+    background: #f1f5f9;
+    color: #475569;
+}

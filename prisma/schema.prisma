@@ -1,0 +1,96 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id            String    @id @default(cuid())
+  name          String?
+  email         String?   @unique
+  emailVerified DateTime?
+  image         String?
+  passwordHash  String?
+  role          String    @default("USER")
+  orders        Order[]
+  accounts      Account[]
+  sessions      Session[]
+}
+
+model Event {
+  id           String   @id @default(cuid())
+  name         String
+  description  String?
+  date         DateTime
+  location     String
+  locationUrl  String?
+  basePrice    Float
+  salesEnabled Boolean  @default(true)
+  seats        Seat[]
+}
+
+model Seat {
+  id         String  @id @default(cuid())
+  identifier String
+  status     String  @default("AVAILABLE") // AVAILABLE, RESERVED, SOLD
+  eventId    String
+  event      Event   @relation(fields: [eventId], references: [id])
+  ticket     Ticket?
+}
+
+model Order {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id])
+  tickets   Ticket[]
+  status      String   @default("PENDING") // PENDING, COMPLETED, CANCELLED
+  totalAmount Float    @default(0)
+  createdAt DateTime @default(now())
+}
+
+model Ticket {
+  id          String   @id @default(cuid())
+  uniqueToken String   @unique @default(uuid())
+  orderId     String
+  order       Order    @relation(fields: [orderId], references: [id])
+  seatId      String   @unique
+  seat        Seat     @relation(fields: [seatId], references: [id])
+  status      String   @default("ACTIVE") // ACTIVE, USED, CANCELLED
+  createdAt   DateTime @default(now())
+}
+
+// NextAuth Models
+model Account {
+  id                 String  @id @default(cuid())
+  userId             String
+  type               String
+  provider           String
+  providerAccountId  String
+  refresh_token      String?
+  access_token       String?
+  expires_at         Int?
+  token_type         String?
+  scope              String?
+  id_token           String?
+  session_state      String?
+  user               User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  @@unique([provider, providerAccountId])
+}
+
+model Session {
+  id           String   @id @default(cuid())
+  sessionToken String   @unique
+  userId       String
+  expires      DateTime
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model VerificationToken {
+  identifier String
+  token      String   @unique
+  expires    DateTime
+  @@unique([identifier, token])
+}
